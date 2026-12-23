@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9ee">
+<title>胡吃牛喝 · NUNU 家庭食堂</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="hat.svg">
+<script src="friends.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="checks top"></div>
+<header>
+<div class="brand"><img src="hat.svg" width="39" height="39" alt=""><b>NUNU</b> 家庭食堂</div>
+<div class="head-tools"><button id="shuffle"><i data-i="dice"></i>帮我搭配</button><button id="recent"><i data-i="history"></i>点菜记录</button></div>
+</header>
+<main>
+<section class="catalog" aria-label="点菜">
+<div class="hero"><img id="banner" src="art/hero.webp" alt="胡吃牛喝 · HU & NIU，NUNU 小厨师"></div>
+<div id="phoneSetup"></div>
+<div class="filter">
+<nav id="cats" aria-label="菜品分类"></nav>
+<button class="icon" id="find" aria-label="搜索菜品"><i data-i="search"></i></button>
+<div id="searchPanel" hidden><i data-i="search"></i><input id="query" type="search" placeholder="输入菜名或食材" aria-label="搜索菜品" maxlength="32"><button id="cancel">取消</button></div>
+</div>
+<div id="grid"></div>
+<footer><span>HU &amp; NIU</span><i data-i="heart"></i><span>一起好好吃饭</span></footer>
+</section>
+<div id="desktopOrder">
+<aside id="ticket">
+<div class="checks"></div>
+<div class="pad">
+<div class="row orderHead"><h2><i data-i="paper"></i>我的菜单</h2><button id="clear"><i data-i="trash"></i>清空</button><button id="shut" class="icon" aria-label="关闭菜单"><i data-i="x"></i></button></div>
+<div id="wideSetup">
+<div id="setup">
+<div class="when"><label class="date"><i data-i="cal"></i><span id="dateLabel"></span><i data-i="down"></i><input id="date" type="date" aria-label="用餐日期"></label>
+<div class="meal"><button id="lunch">午餐</button><button id="dinner">晚餐</button></div></div>
+<div class="row who"><span>用餐人数</span><div class="counter"><button id="less" aria-label="减少人数"><i data-i="minus"></i></button><b id="people"></b><button id="more" aria-label="增加人数"><i data-i="plus"></i></button></div></div>
+</div>
+</div>
+<div class="rule"></div>
+<div class="row smalltitle"><b id="nSelected"></b><button id="add"><i data-i="plus"></i>加道菜单外的菜</button></div>
+<div id="items"></div>
+<div id="empty"><span class="bowl"></span><b>今天想吃点什么？</b><p>点一下喜欢的菜，就加到这里啦</p></div>
+<label class="note" for="note"><i data-i="pen"></i>给阿姨的备注</label>
+<textarea id="note" placeholder="比如少油、微辣，晚上六点开饭" rows="2" maxlength="180"></textarea>
+<div class="recipients">
+<button class="primary" id="send"><i data-i="share"></i>发给阿姨</button>
+<button id="friends"><i data-i="pic"></i>发给朋友</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<div id="bar"><button id="review"><i data-i="bag"></i><b id="summary" aria-live="polite"></b><i data-i="up"></i></button><button class="primary" id="phoneSend">生成点菜单</button></div>
+<dialog id="orderDialog" aria-label="本餐菜单"></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="checks"></div><div class="pad"><div class="row modHead"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
