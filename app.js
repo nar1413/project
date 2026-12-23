@@ -1,5 +1,5 @@
 const sections=[
-    ['家中招牌',['红烧排骨','红烧牛肉','红烧大排','咖喱土豆胡萝卜牛腩','金针菇莴笋酸汤肥牛']],
+    ['家中招牌',['红烧排骨','红烧牛肉','红烧大排','咖喱土豆胡萝卜牛腩','金针菇莴笋酸汤肥牛','佛跳墙']],
     ['烟火小炒',['小炒鸡腿肉','牛肉丝炒香菜','牛肉丝炒萝卜丝','腊肉炒菜苔','木须肉']],
     ['江河海鲜',['龙烤鱼','酸菜鱼','红烧鲳鱼','蒜蓉扇贝粉丝','宫爆虾球','海鲜冬阴功汤']],
     ['时蔬蛋香',['芦笋炒口蘑','酸辣土豆丝','炒天津白菜','酸辣炝藕片','拉丝西红柿炒蛋','公瑾鸡蛋']]]
@@ -98,6 +98,7 @@ const sections=[
     $('add').onclick=()=>custom()
     $('cats').innerHTML=['全部',...sections.map(s=>s[0])].map((s,i)=>'<button data-cat="'+(i-1)+'">'+s+'</button>').join('')
     function dishImage(n,cat,j){
+     if(n==='佛跳墙')return 'background-image:url(art/fo-tiao-qiang.jpg);background-size:90% auto;background-position:center bottom;clip-path:none'
      if(n==='龙烤鱼')return 'background-image:url(art/long-kao-yu.webp);background-size:97% auto;background-position:center 90%;clip-path:none'
      return 'background-image:url(art/set'+cat+'.webp);background-position:'+(j%3)*50+'% '+Math.floor(j/3)*100+'%'
     }

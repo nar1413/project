@@ -5,6 +5,7 @@ const FriendsMenu = (() => {
   function item(name, catalog) {
     const entry = catalog.find(food => food.n === name)
     if (!entry) return {name}
+    if (name === '佛跳墙') return {name, path:'art/fo-tiao-qiang.jpg'}
     if (name === '龙烤鱼') return {name, path:'art/long-kao-yu.webp'}
     return {name, path:'art/set' + entry.cat + '.webp', tile:entry.j}
   }
